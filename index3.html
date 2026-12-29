@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AETHER AI — Your all-in-one AI study partner for School, Boards, JEE, NEET, CUET & College. Turn notes into catchy songs, character story videos, quizzes, flashcards & cute notes." />
+  <title>✦ AETHER AI — Official Study Studio</title>
+  <style>
+    :root {
+      --bg-dark: #180309;
+      --bg-burgundy: #3b0a18;
+      --card-bg: rgba(68, 12, 29, 0.82);
+      --gold: #f5d696;
+      --pink-soft: #fce8ee;
+      --border-glow: rgba(245, 214, 150, 0.35);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; scroll-behavior: smooth; }
+    body {
+      background: radial-gradient(circle at top, #4a0d20 0%, #180309 68%);
+      color: #ffffff;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 6%;
+      background: rgba(24, 3, 9, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-glow);
+    }
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      color: #ffffff;
+      text-decoration: none;
+    }
+    .brand span { color: var(--gold); }
+    .nav-links { display: flex; gap: 24px; align-items: center; }
+    .nav-links a {
+      color: var(--pink-soft);
+      text-decoration: none;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--gold); }
+
+    .btn-gold {
+      display: inline-block;
+      padding: 13px 28px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f5d696, #e5b869);
+      color: #21040d !important;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 8px 25px rgba(245, 214, 150, 0.28);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(245, 214, 150, 0.45);
+    }
+    .btn-outline {
+      display: inline-block;
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold);
+      color: var(--gold);
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+    .btn-outline:hover { background: rgba(245, 214, 150, 0.14); }
+
+    .hero {
+      max-width: 1050px;
+      margin: 0 auto;
+      padding: 60px 24px 68px;
+      text-align: center;
+    }
+    .pill {
+      display: inline-block;
+      padding: 6px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 1.5px;
+      margin-bottom: 22px;
+      text-transform: uppercase;
+    }
+    .hero-logo {
+      max-width: 540px;
+      width: 90%;
+      border-radius: 22px;
+      border: 2px solid var(--border-glow);
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+      margin-bottom: 28px;
+    }
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--gold); }
+    .hero p {
+      max-width: 680px;
+      margin: 0 auto 32px;
+      color: var(--pink-soft);
+      font-size: 1.12rem;
+    }
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+    .sec-title {
+      text-align: center;
+      font-family: Georgia, serif;
+      font-size: 2.2rem;
+      margin-bottom: 10px;
+    }
+    .sec-sub {
+      text-align: center;
+      color: var(--pink-soft);
+      margin-bottom: 44px;
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 20px;
+      padding: 26px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: var(--gold);
+    }
+    .card .icon { font-size: 2rem; margin-bottom: 12px; }
+    .card h3 { color: var(--gold); font-size: 1.2rem; margin-bottom: 8px; }
+    .card p { color: var(--pink-soft); font-size: 0.96rem; }
+    .vip-tag {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 3px 10px;
+      border-radius: 8px;
+      background: rgba(245, 214, 150, 0.16);
+      color: var(--gold);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .pricing {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 26px;
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .price-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-glow);
+      border-radius: 24px;
+      padding: 34px 28px;
+      text-align: center;
+    }
+    .price-card.featured {
+      border: 2px solid var(--gold);
+      box-shadow: 0 18px 50px rgba(245, 214, 150, 0.18);
+    }
+    .price-amt {
+      font-size: 2.6rem;
+      font-weight: 800;
+      color: var(--gold);
+      margin: 12px 0;
+    }
+    .price-list {
+      list-style: none;
+      text-align: left;
+      margin: 22px 0 28px;
+      color: var(--pink-soft);
+    }
+    .price-list li { padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,0.08); }
+
+    footer {
+      text-align: center;
+      padding: 36px 20px;
+      border-top: 1px solid var(--border-glow);
+      color: var(--pink-soft);
+      font-size: 0.92rem;
+    }
+    @media (max-width: 650px) {
+      .nav-links a:not(.btn-gold) { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+    <nav>
+    <a class="brand" href="#"><span>✦</span> AETHER</a>
+    <div class="nav-links">
+      <a href="#features">10 Study Tools</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAnOPXSSc6eYRKSBICKprgJAJCNSUaR9uhVMrUDNB9A5lgMg/viewform?usp=header">VIP Pass</a>
+      <a class="btn-gold" href="https://aether-aigygy.streamlit.app/" target="_blank">Open App ↗</a>
+    </div>
+  </nav>
+
+
+  <div class="hero">
+    <div class="pill">✦ Next-Gen AI Study Studio</div><br />
+    <img class="hero-logo" src="aether_logo.png.jpg" alt="AETHER AI Logo" />
+    <h1>Study Smarter, Faster &amp; More <span>Aesthetically</span></h1>
+    <p>
+      Turn messy textbook chapters into catchy memorization songs, animated character stories, cute notes, interactive quiz battles, and step-by-step photo solutions.
+    </p>
+    <div class="hero-btns">
+      <a class="btn-gold" href="https://aether-aigygy.streamlit.app/" target="_blank">🚀 Try 3 Questions FREE</a>
+      <a class="btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLSfAnOPXSSc6eYRKSBICKprgJAJCNSUaR9uhVMrUDNB9A5lgMg/viewform?usp=header">👑 Unlock VIP Pass (₹199)</a>
+    </div>
+  </div>
+
+  <section id="features">
+    <h2 class="sec-title">10 Powerful AI Tools in One Place</h2>
+    <p class="sec-sub">Built for School, Boards, JEE, NEET, CUET, UPSC &amp; College Students</p>
+
+    <div class="grid">
+      <div class="card">
+        <div class="icon">🎵</div>
+        <h3>Genre Song Studio</h3>
+        <p>Convert any school notes or formulas into catchy Lo-Fi, Pop, Acoustic, or Rap study songs you can listen to and memorize effortlessly.</p>
+        <span class="vip-tag">👑 VIP PRO</span>
+      </div>
+      <div class="card">
+        <div class="icon">🎬</div>
+        <h3>Character Story Video</h3>
+        <p>Turn tough chapters into 4-scene illustrated story videos with fun characters and voiceover narration.</p>
+        <span class="vip-tag">👑 VIP PRO</span>
+      </div>
+      <div class="card">
+        <div class="icon">📸</div>
+        <h3>Photo Question Solver</h3>
+        <p>Snap a photo of any textbook question or numerical and get a complete step-by-step explanation in seconds.</p>
+        <span class="vip-tag">👑 VIP PRO</span>
+      </div>
+      <div class="card">
+        <div class="icon">🎀</div>
+        <h3>Cute Aesthetic Notes</h3>
+        <p>Generate structured, aesthetic revision sheets with summary boxes, memory tricks, and exam questions.</p>
+        <span class="vip-tag">👑 VIP PRO</span>
+      </div>
+      <div class="card">
+        <div class="icon">⚔️</div>
+        <h3>Interactive Quiz Battle</h3>
+        <p>Test yourself on any class, subject, and chapter with instant 5-question MCQ battles and explanations.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🗂️</div>
+        <h3>Notes → Flip Flashcards</h3>
+        <p>Paste long paragraphs and instantly turn them into interactive front-and-back revision flashcards.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📅</div>
+        <h3>Day-by-Day Study Planner</h3>
+        <p>Get a custom exam countdown timetable tailored to your subjects and daily study hours.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🎙️</div>
+        <h3>Smart Voice Tutor</h3>
+        <p>Speak your doubts aloud like a real teacher and keep your daily study streak alive.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <h2 class="sec-title">Simple, Student-Friendly Access</h2>
+    <p class="sec-sub">Start free right now or unlock unlimited VIP tools with instant email delivery</p>
+
+    <div class="pricing">
+      <div class="price-card">
+        <h3>Free Starter</h3>
+        <div class="price-amt">₹0</div>
+        <ul class="price-list">
+          <li>✓ 3 Free AI Questions &amp; Tools</li>
+          <li>✓ Ask AETHER + Voice Tutor</li>
+          <li>✓ Interactive Quiz Battle</li>
+          <li>✓ Flip Flashcards &amp; Study Planner</li>
+        </ul>
+        <a class="btn-outline" href="https://streamlit.app" target="_blank">Start Free Now</a>
+      </div>
+
+      <div class="price-card featured">
+        <h3>👑 Unlimited VIP Pass</h3>
+        <div class="price-amt">₹199</div>
+        <ul class="price-list">
